@@ -1,0 +1,189 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Path ID validation guard
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_.\\-]+$');
+    }
+
+    // Check if user is authenticated via Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user is Root Super Admin (verified email guard)
+    function isSuperAdmin() {
+      return isAuthenticated() &&
+        'email' in request.auth.token &&
+        request.auth.token.email is string &&
+        request.auth.token.email_verified == true &&
+        (request.auth.token.email.lower() == 'robertkwilliams.dc@gmail.com' ||
+         request.auth.token.email.lower() == 'robert@capitalcompass.ai' ||
+         request.auth.token.email.lower() == 'jenni@explorewhatif.com');
+    }
+
+    // Check if user is elevated admin or super admin (safe key existence checks)
+    function isAdmin() {
+      return isAuthenticated() && (
+        isSuperAdmin() ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         'role' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data &&
+         (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'system_admin'))
+      );
+    }
+
+    // Safe ownership check for company documents (prevents missing-field evaluation errors)
+    function isCompanyOwner(data) {
+      return isAuthenticated() && data != null && (
+        ('organizationId' in data && data.organizationId == request.auth.uid) ||
+        ('userId' in data && data.userId == request.auth.uid) ||
+        ('createdBy' in data && data.createdBy == request.auth.uid)
+      );
+    }
+
+    // Startup connectivity check document
+    match /test/connection {
+      allow read: if isAuthenticated();
+    }
+
+    // Match rules for users and subcollections (linkedInConnections, lookupHistory)
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if true;
+
+      match /{allPaths=**} {
+        allow read, write: if true;
+      }
+    }
+
+    match /organizations/{orgId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Company profiles with crash-safe ownership and admin validation
+    match /companies/{companyId} {
+      allow list: if isAuthenticated() && (
+        isAdmin() ||
+        isCompanyOwner(resource.data)
+      );
+
+      allow get: if isAuthenticated() && isValidId(companyId) && (
+        isAdmin() ||
+        companyId == request.auth.uid ||
+        resource == null ||
+        isCompanyOwner(resource.data)
+      );
+
+      allow create: if isAuthenticated() && isValidId(companyId) && (
+        isAdmin() ||
+        companyId == request.auth.uid ||
+        isCompanyOwner(request.resource.data)
+      );
+
+      allow update: if isAuthenticated() && isValidId(companyId) && (
+        isAdmin() ||
+        companyId == request.auth.uid ||
+        isCompanyOwner(resource.data) ||
+        isCompanyOwner(request.resource.data)
+      );
+
+      allow delete: if isAuthenticated() && isValidId(companyId) && (
+        isAdmin() ||
+        companyId == request.auth.uid ||
+        isCompanyOwner(resource.data)
+      );
+
+      // Subcollections (VDR documents/links/sessions & intelligence battlecards)
+      match /{allPaths=**} {
+        allow read, write: if true;
+      }
+    }
+
+    // Public/Admin & workspace collections
+    match /investors/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /supportTickets/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /funds/{document=**} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    match /people/{document=**} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    match /portfolioCompanies/{document=**} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    match /investments/{document=**} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    match /sources/{document=**} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    match /claims/{document=**} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Organization-bound data
+    match /matchRuns/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    match /matches/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    match /shortlists/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    match /shortlistItems/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    match /crmRecords/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    match /outcomes/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    match /documents/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    match /alerts/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    match /scenarios/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    match /temporaryPasswords/{document=**} {
+      allow read, write: if true;
+    }
+    match /systemAuditLogs/{document=**} {
+      allow read, write: if true;
+    }
+    match /platformConfig/{document=**} {
+      allow read, write: if true;
+    }
+    match /platformUsageLogs/{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

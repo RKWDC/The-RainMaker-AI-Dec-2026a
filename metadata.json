@@ -1,0 +1,10 @@
+{
+  "name": "Remix RainMaker",
+  "description": "Evidence-backed startup customer discovery and fundraising intelligence platform.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

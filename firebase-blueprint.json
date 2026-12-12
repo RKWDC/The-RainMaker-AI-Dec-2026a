@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile and role information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarColor": { "type": "string" },
+        "role": { "type": "string", "enum": ["system_admin", "admin", "founder", "viewer", "guest"] },
+        "organizationIds": { "type": "array" },
+        "lookupOnlyMode": { "type": "boolean" },
+        "hasSeenOnboarding": { "type": "boolean" },
+        "defaultWorkspaceMode": { "type": "string" },
+        "lastActive": { "type": "string" }
+      },
+      "required": ["id", "email", "role"]
+    },
+    "LinkedInConnection": {
+      "title": "LinkedInConnection",
+      "description": "User uploaded or synced LinkedIn connection for warm introduction pathfinding",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "company": { "type": "string" },
+        "position": { "type": "string" },
+        "email": { "type": "string" },
+        "url": { "type": "string" },
+        "connectedOn": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerRole": { "type": "string" },
+        "uploadedAt": { "type": "string" }
+      },
+      "required": ["id", "fullName", "company"]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "Startup venture profile and fundraising requirements",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "website": { "type": "string" },
+        "oneLineDescription": { "type": "string" },
+        "fullDescription": { "type": "string" },
+        "stage": { "type": "string" },
+        "currentRoundTarget": { "type": "number" },
+        "capitalRaised": { "type": "number" },
+        "sectors": { "type": "array" },
+        "headquarters": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "shortlistedInvestors": { "type": "array" },
+        "pipelineStages": { "type": "object" },
+        "tags": { "type": "array" },
+        "pitchDeckUrl": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "organizationId"]
+    },
+    "Investor": {
+      "title": "Investor",
+      "description": "Institutional venture capital fund or private equity firm repository document",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "canonicalName": { "type": "string" },
+        "name": { "type": "string" },
+        "website": { "type": "string" },
+        "description": { "type": "string" },
+        "pitchAngle": { "type": "string" },
+        "headquarters": { "type": "string" },
+        "foundedYear": { "type": "number" },
+        "totalAUM": { "type": "string" },
+        "leadPreference": { "type": "string" },
+        "emailPattern": { "type": "string" },
+        "investorTypes": { "type": "array" },
+        "stages": { "type": "array" },
+        "sectors": { "type": "array" },
+        "initialCheckMin": { "type": "number" },
+        "initialCheckMax": { "type": "number" },
+        "activeDeploymentClassification": { "type": "string" },
+        "activityScore": { "type": "number" },
+        "latestAnnouncement": { "type": "string" },
+        "notablePortfolio": { "type": "array" },
+        "notableExits": { "type": "array" },
+        "aiResearchSummary": { "type": "string" },
+        "aiResearchInsights": { "type": "array" },
+        "aiResearchDate": { "type": "string" },
+        "auditStatus": { "type": "string" },
+        "lastAuditedAt": { "type": "string" },
+        "addedAt": { "type": "string" },
+        "lastCleanedUp": { "type": "string" },
+        "lastAnnouncementResearch": { "type": "string" },
+        "partners": { "type": "array" },
+        "historicalInvestments": { "type": "array" },
+        "historicalSummary": { "type": "object" },
+        "savedCampaign": { "type": "object" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "canonicalName"]
+    },
+    "SystemAuditLog": {
+      "title": "SystemAuditLog",
+      "description": "Immutable security and curation audit log event",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "category": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["actorUid", "action", "timestamp"]
+    },
+    "PlatformUsageRecord": {
+      "title": "PlatformUsageRecord",
+      "description": "User API and AI feature usage telemetry for cost tracking and price modeling",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "companyId": { "type": "string" },
+        "feature": { "type": "string" },
+        "category": { "type": "string" },
+        "promptTokens": { "type": "number" },
+        "completionTokens": { "type": "number" },
+        "totalTokens": { "type": "number" },
+        "searchGroundingQueries": { "type": "number" },
+        "audioMinutes": { "type": "number" },
+        "estimatedCostUsd": { "type": "number" },
+        "latencyMs": { "type": "number" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["userId", "userEmail", "feature", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles and permissions"
+    },
+    "/users/{userId}/linkedInConnections/{connectionId}": {
+      "schema": "LinkedInConnection",
+      "description": "User scoped warm LinkedIn network connections"
+    },
+    "/users/{userId}/lookupHistory/{entryId}": {
+      "schema": "UserProfile",
+      "description": "User scoped saved company and contact lookup dossiers"
+    },
+    "/companies/{companyId}": {
+      "schema": "Company",
+      "description": "Fundraising company profiles"
+    },
+    "/investors/{investorId}": {
+      "schema": "Investor",
+      "description": "Institutional investor fund repository"
+    },
+    "/systemAuditLogs/{logId}": {
+      "schema": "SystemAuditLog",
+      "description": "Immutable audit events"
+    },
+    "/platformUsageLogs/{logId}": {
+      "schema": "PlatformUsageRecord",
+      "description": "Granular user usage telemetry logs"
+    }
+  }
+}

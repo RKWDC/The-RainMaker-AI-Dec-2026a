@@ -1,0 +1,13 @@
+{
+  "name": "rainmaker-email-verifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted zero-send Port-25 SMTP mailbox verifier microservice for RainMaker",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

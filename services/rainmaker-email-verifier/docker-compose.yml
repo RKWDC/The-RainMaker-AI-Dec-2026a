@@ -1,0 +1,42 @@
+services:
+  verifier:
+    build: .
+    container_name: rainmaker-email-verifier
+    restart: unless-stopped
+    environment:
+      PORT: "8787"
+      VERIFIER_API_KEY: ${VERIFIER_API_KEY}
+      HELO_DOMAIN: ${VERIFIER_DOMAIN}
+      MAIL_FROM: ${MAIL_FROM:-probe@${VERIFIER_DOMAIN}}
+      GLOBAL_RATE_LIMIT_PER_MIN: ${GLOBAL_RATE_LIMIT_PER_MIN:-120}
+      DOMAIN_RATE_LIMIT_PER_MIN: ${DOMAIN_RATE_LIMIT_PER_MIN:-12}
+    expose:
+      - "8787"
+    networks:
+      - verifier_net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: rainmaker-verifier-caddy
+    restart: unless-stopped
+    depends_on:
+      - verifier
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      VERIFIER_DOMAIN: ${VERIFIER_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - verifier_net
+
+networks:
+  verifier_net:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

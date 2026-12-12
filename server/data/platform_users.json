@@ -1,0 +1,146 @@
+[
+  {
+    "id": "auth_sergio_ballesteros_ienai_space",
+    "email": "sergio.ballesteros@ienai.space",
+    "displayName": "Sergio",
+    "role": "founder",
+    "organizationIds": [],
+    "elevatedBy": null,
+    "elevatedAt": null,
+    "lastActive": "Pre-authorized (Pending Sign-in)"
+  },
+  {
+    "id": "NoWmG87u0dMgJ0ZwFV9S7QCmM923",
+    "email": "robertkwilliams.dc@gmail.com",
+    "displayName": "Robert Williams",
+    "role": "system_admin",
+    "organizationIds": [],
+    "lastActive": "2026-10-28T20:51:26.769Z",
+    "elevatedBy": "System Root Authority",
+    "elevatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "super_admin_robert_cc",
+    "email": "robert@capitalcompass.ai",
+    "displayName": "Robert Williams",
+    "role": "system_admin",
+    "organizationIds": [],
+    "lastActive": "Active Now",
+    "elevatedBy": "System Root Authority",
+    "elevatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "user_jenni_explorewhatif",
+    "email": "jenni@explorewhatif.com",
+    "displayName": "Jenni",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Active 1d ago",
+    "elevatedBy": "Robert Williams",
+    "elevatedAt": "2026-10-15T12:00:00.000Z"
+  },
+  {
+    "id": "auth_antonioathomasjr_outlook_com",
+    "email": "antonioathomasjr@outlook.com",
+    "displayName": "antonioathomasjr",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Password set by robertkwilliams.dc@gmail.com",
+    "elevatedBy": "robertkwilliams.dc@gmail.com",
+    "elevatedAt": "2026-09-28T11:25:54.742Z"
+  },
+  {
+    "id": "auth_deepak_karpoor_strata_nine_com",
+    "email": "deepak.karpoor@strata-nine.com",
+    "displayName": "Deepak",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Pre-authorized (Pending Sign-in)"
+  },
+  {
+    "id": "user_hello_thesiliconhill_com",
+    "email": "hello@thesiliconhill.com",
+    "displayName": "hello",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "2026-10-28T23:44:34.527Z",
+    "elevatedBy": "robertkwilliams.dc@gmail.com",
+    "elevatedAt": "2026-10-28T23:39:36.374Z"
+  },
+  {
+    "id": "auth_john_sparkworks_us",
+    "email": "john@sparkworks.us",
+    "displayName": "John",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Pre-authorized (Pending Sign-in)"
+  },
+  {
+    "id": "auth_jorgetc_thinger_io",
+    "email": "jorgetc@thinger.io",
+    "displayName": "Jorge",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Pre-authorized (Pending Sign-in)"
+  },
+  {
+    "id": "auth_matthew_aiontempo_com",
+    "email": "matthew@aiontempo.com",
+    "displayName": "Matthew",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Pre-authorized (Pending Sign-in)"
+  },
+  {
+    "id": "auth_paul_botgsolutions_com",
+    "email": "paul@botgsolutions.com",
+    "displayName": "Paul",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Pre-authorized (Pending Sign-in)"
+  },
+  {
+    "id": "auth_rlong_nostranova_com",
+    "email": "rlong@nostranova.com",
+    "displayName": "Ron",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Pre-authorized (Pending Sign-in)"
+  },
+  {
+    "id": "auth_saracp_ienai_space",
+    "email": "saracp@ienai.space",
+    "displayName": "Sara",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Pre-authorized (Pending Sign-in)"
+  },
+  {
+    "id": "user_sara_correyero_ienai_space",
+    "email": "sara.correyero@ienai.space",
+    "displayName": "sara.correyero",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "2026-10-29T15:49:49.628Z"
+  },
+  {
+    "id": "auth_theleisureconnoisseur_gmail_com",
+    "email": "theleisureconnoisseur@gmail.com",
+    "displayName": "theleisureconnoisseur",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Password set by robertkwilliams.dc@gmail.com",
+    "elevatedBy": "robertkwilliams.dc@gmail.com",
+    "elevatedAt": "2026-09-28T11:26:28.065Z"
+  },
+  {
+    "id": "auth_ucheo_systemoti_com",
+    "email": "ucheo@systemoti.com",
+    "displayName": "ucheo",
+    "role": "founder",
+    "organizationIds": [],
+    "lastActive": "Password set by robertkwilliams.dc@gmail.com",
+    "elevatedBy": "robertkwilliams.dc@gmail.com",
+    "elevatedAt": "2026-10-07T02:49:13.051Z"
+  }
+]

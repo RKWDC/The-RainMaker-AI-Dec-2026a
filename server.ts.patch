@@ -1,0 +1,70 @@
+--- server.ts
++++ server.ts
+@@ -145,8 +145,9 @@
+       const response = await ai.models.generateContent({
+         model: "gemini-3.6-flash",
+         contents: `Research the venture capital firm "${name}". The current data we have is: ${JSON.stringify(currentData)}.
+-        Please find their latest headquarters location, website, investment stages, sectors of interest, investor types (e.g. VC, PE, Angel), and typical check sizes (min and max).
++        Please find their latest headquarters location, website, investment stages, sectors of interest, investor types (e.g. VC, PE, Angel), typical check sizes (min and max), and their latest announcement (fund creation, major investment, etc.).
++        For the latestAnnouncement, you MUST include an HTML hyperlink to the source article using an <a href="..." target="_blank" class="text-blue-600 hover:underline"> tag.
+         Return a JSON object with the updated or missing fields. If the current data is accurate, you can keep it, but try to fill in any missing information like website or check sizes.`,
+         config: {
+           systemInstruction: "You are an expert venture capital researcher.",
+@@ -174,6 +175,34 @@
+       res.status(500).json({ error: error.message || "Failed to research investor" });
+     }
+   });
++
++  app.post("/api/gemini/research-announcement", async (req, res) => {
++    try {
++      const { name } = req.body;
++      
++      const response = await ai.models.generateContent({
++        model: "gemini-3.6-flash",
++        contents: `Find the most recent major news announcement for the venture capital firm "${name}" (such as a new fund raised, a major investment, or a key hire). 
++        Return a JSON object with a single field 'latestAnnouncement'. The string MUST contain a brief summary of the news and MUST include a verifiable HTML hyperlink to an external news source using an <a href="..." target="_blank" class="text-blue-600 hover:underline"> tag.`,
++        config: {
++          systemInstruction: "You are an expert venture capital researcher.",
++          tools: [{ googleSearch: {} }],
++          responseMimeType: "application/json",
++          responseSchema: {
++            type: "OBJECT",
++            properties: {
++              latestAnnouncement: { type: "STRING" }
++            },
++            required: ["latestAnnouncement"]
++          }
++        }
++      });
++      
++      res.json({ result: response.text });
++    } catch (error: any) {
++      console.error("Gemini API Error:", error);
++      res.status(500).json({ error: error.message || "Failed to research announcement" });
++    }
++  });
+ 
+   // Chatbot endpoint
+--- server.ts
++++ server.ts
+@@ -206,6 +206,20 @@
+     }
+   });
+ 
++  app.post("/api/gemini/get-zip-code", async (req, res) => {
++    try {
++      const { location } = req.body;
++      const response = await ai.models.generateContent({
++        model: "gemini-3.6-flash",
++        contents: `What is the primary zip code for ${location}? Return ONLY the 5-digit zip code as a string, nothing else. If you are unsure, just return "10001".`
++      });
++      res.json({ result: response.text.replace(/[^0-9]/g, '').substring(0, 5) });
++    } catch (error: any) {
++      console.error("Gemini API Error:", error);
++      res.status(500).json({ error: error.message || "Failed to get zip code" });
++    }
++  });
++
+   // Chatbot endpoint
+   app.post("/api/gemini/chat", async (req, res) => {
+     try {
